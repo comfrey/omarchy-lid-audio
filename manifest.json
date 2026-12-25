@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.comfrey.lid-audio",
+  "name": "Lid Audio",
+  "version": "1.0.0",
+  "author": "comfrey",
+  "license": "MIT",
+  "description": "Keep audio playing when you close the laptop lid, with lid-aware auto-sleep when playback stops",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Lid Audio",
+    "description": "Keep audio playing with the lid closed",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
