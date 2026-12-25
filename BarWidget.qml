@@ -333,6 +333,13 @@ BarWidget {
     function status(): string {
       return root.lidAudioOn ? "on" : "off"
     }
+    function popup(): string {
+      root.popupOpen = !root.popupOpen
+      if (root.popupOpen && root.lidAudioOn && !pollProc.running) {
+        pollProc.running = true
+      }
+      return root.popupOpen ? "open" : "closed"
+    }
   }
 
   WidgetButton {
@@ -362,7 +369,7 @@ BarWidget {
     bar: root.bar
     owner: root
     open: root.popupOpen
-    contentWidth: popup.fittedContentWidth(Style.space(310))
+    contentWidth: popup.fittedContentWidth(Style.space(340))
     contentHeight: popup.fittedContentHeight(column.implicitHeight)
 
     Column {
@@ -451,6 +458,7 @@ BarWidget {
             Button {
               required property var modelData
               Layout.fillWidth: true
+              Layout.preferredWidth: 1
               text: modelData.label
               bordered: true
               selected: root.timerTotalMinutes === modelData.mins

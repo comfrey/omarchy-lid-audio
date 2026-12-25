@@ -24,9 +24,17 @@ omarchy plugin add https://github.com/comfrey/omarchy-lid-audio --enable
 
 ### Requirements
 
-- Omarchy with Quickshell (`omarchy-shell`)
-- `systemd-inhibit` / `systemd-run` (standard on Arch/Omarchy)
-- `pactl` (PipeWire PulseAudio layer, standard on Omarchy) for active audio detection
+- Omarchy 4.5+ with Quickshell (`omarchy-shell`)
+- `systemd-inhibit` and `systemd-run` (included with systemd on Arch/Omarchy)
+- `pactl` (PipeWire PulseAudio layer, included on Omarchy) for active audio detection
+
+## Remove
+
+```bash
+omarchy plugin remove io.github.comfrey.lid-audio
+systemctl --user stop omarchy-lid-audio.service 2>/dev/null || true
+rm -rf ~/.local/state/omarchy/lid-audio
+```
 
 ## Usage
 
@@ -42,6 +50,7 @@ omarchy-shell io.github.comfrey.lid-audio toggle
 omarchy-shell io.github.comfrey.lid-audio enable
 omarchy-shell io.github.comfrey.lid-audio disable
 omarchy-shell io.github.comfrey.lid-audio status
+omarchy-shell io.github.comfrey.lid-audio popup
 ```
 
 Example binding in `~/.config/hypr/bindings.lua`:
